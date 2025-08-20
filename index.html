@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Hang Timer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <!-- BEGIN: Day Detail Modal -->
+  <div id="dayModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="dayBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div id="dayTitle">Detalle del día</div>
+        <button id="dayClose" class="btn-x">✕</button>
+      </div>
+      <div id="dayList" class="modal-body"></div>
+      <div class="modal-actions">
+        <button id="btnDeleteLast" class="danger">
+          Borrar última sesión del día
+        </button>
+        <button id="btnExportDay" class="success">Exportar día (JSON)</button>
+      </div>
+    </div>
+  </div>
+  <!-- END: Day Detail Modal -->
+
+  <body>
+    <div class="wrap">
+      <div class="left">
+        <div class="top-row">
+          <div class="stat">
+            <div class="label">TIEMPO COLGADO (sesión actual)</div>
+            <div id="hangNow" class="value">00:00.0</div>
+          </div>
+          <div class="stat">
+            <div class="label">TIEMPO DESCANSO (sesión actual)</div>
+            <div id="restNow" class="value">00:00.0</div>
+          </div>
+        </div>
+
+        <div class="center">
+          <div class="pad">
+            <div id="mainTime" class="big">00:00.0</div>
+            <div class="btnrow">
+              <button id="btnHang" class="primary">Start Colgado (␣)</button>
+              <button id="btnRest">Start Descanso (D)</button>
+              <button id="btnStop" class="danger" disabled>
+                Parar y Guardar
+              </button>
+            </div>
+            <div class="notice">
+              Atajos: <span class="kbd">Space</span> iniciar/parar colgado,
+              <div class="btnrow" style="margin-top: 6px">
+                <button id="btnVoice">🎤 Activar Voz</button>
+                <span class="notice"
+                  >Voz: <strong id="voiceStatus">OFF</strong></span
+                >
+              </div>
+
+              <span class="kbd">D</span> iniciar/parar descanso.
+            </div>
+            <div id="resumeNotice" class="notice" style="display: none">
+              Sesión activa detectada. Podés reanudar o parar.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right">
+        <h1>Historial mensual</h1>
+        <div class="month-nav">
+          <button class="navbtn" id="prevMonth">←</button>
+          <div id="monthLabel" class="month-label">Mes YYYY-MM</div>
+          <button class="navbtn" id="nextMonth">→</button>
+        </div>
+
+        <div id="daysGrid" class="grid"></div>
+
+        <div class="totals">
+          <div class="label">Total del mes (colgado)</div>
+          <div id="monthHang" class="value">00:00:00</div>
+          <div class="label" style="margin-top: 6px">
+            Total del mes (descanso)
+          </div>
+          <div id="monthRest" class="value">00:00:00</div>
+        </div>
+
+        <div class="io">
+          <button id="btnExport" class="success">Exportar JSON</button>
+          <label for="fileImport"
+            ><button class="btn">Importar JSON</button></label
+          >
+          <input id="fileImport" type="file" accept="application/json" />
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
